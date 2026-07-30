@@ -1,6 +1,6 @@
 from enum import StrEnum
 from typing import NamedTuple, Sequence
-from ilikeike.tokenizer import Token, TokenType
+from tokenizer import Token, TokenType
 
 class UnexpectedToken(Exception):
     ...

@@ -1,4 +1,4 @@
-from ilikeike import tokenizer, parser
+import tokenizer, parser
 import sys
 
 if __name__ == "__main__":

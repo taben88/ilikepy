@@ -14,8 +14,6 @@ class TokenType(StrEnum):
     OPEN = "("
     CLOSE = ")"
     LIKE = "LIKE"
-    #STARTS = ">"
-    #ENDS = "<"
 
 SYM2TYPE: dict[str, TokenType] = {
     "!" : TokenType.NOT,
@@ -23,8 +21,6 @@ SYM2TYPE: dict[str, TokenType] = {
     "|" : TokenType.OR,
     "(" : TokenType.OPEN,
     ")" : TokenType.CLOSE,
-    #">" : TokenType.STARTS,
-    #"<" : TokenType.ENDS
 }
 
 class Token(NamedTuple):
@@ -41,7 +37,7 @@ def tokenize_in(like: str, idx: int, length: int, tokens: list[Token]):
             tokens.append(token)
             idx += 1
             return idx
-        elif this == "\\" and next_ in '"\\':
+        elif this == "\\" and next_ == '"':
             content += next_
             idx += 2
         else:
