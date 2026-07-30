@@ -43,7 +43,7 @@ def tokenize_in(like: str, idx: int, length: int, tokens: list[Token]):
         else:
             content += this
             idx += 1
-    raise TokenIncomplete(content)
+    raise TokenIncomplete(content, idx)
 
 def handle_ws(like: str, idx: int, length: int, tokens: list[Token]) -> int:
     while idx < length and like[idx] in " \t":
@@ -64,7 +64,7 @@ def tokenize_out(like: str, idx: int, length: int, tokens: list[Token]) -> int:
             idx += 1
             break
         else:
-            raise UnexpectedSymbol(this)
+            raise UnexpectedSymbol(this, idx)
     return idx
 
 def tokenize(like: str) -> list[Token]:
