@@ -1,0 +1,3 @@
+#! /usr/bin/bash
+
+source "${HOME}/ilikeike/.venv/bin/activate"
