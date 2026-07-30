@@ -41,12 +41,10 @@ def tokenize_in(like: str, idx: int, length: int, tokens: list[Token]):
             tokens.append(token)
             idx += 1
             return idx
-        elif this == "\\" and next_ in '*_"\\':
+        elif this == "\\" and next_ in '"\\':
             content += next_
             idx += 2
         else:
-            if this in "%_":
-                content += "\\"
             content += this
             idx += 1
     raise TokenIncomplete(content)
