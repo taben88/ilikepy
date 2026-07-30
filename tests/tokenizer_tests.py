@@ -9,9 +9,14 @@ def test_ws():
 	tokens = tokenize(" \t")
 	assert not tokens
 
-def test_incomplete():
-	with pytest.raises(TokenIncomplete):
-		tokenize('"test')
+class TestIncomplete:
+	def test_single_quote(self):
+		with pytest.raises(TokenIncomplete):
+			tokenize('"')
+
+	def test_incomp_text(self):
+		with pytest.raises(TokenIncomplete):
+			tokenize('"test')
 
 def test_unexpected():
 	with pytest.raises(UnexpectedSymbol):

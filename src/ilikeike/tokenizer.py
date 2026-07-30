@@ -78,4 +78,6 @@ def tokenize(like: str) -> list[Token]:
         else:
             idx = tokenize_out(like, idx, length, tokens)
         in_like = not in_like
+    if in_like and like[-1] == '"':
+        raise TokenIncomplete('"')
     return tokens
