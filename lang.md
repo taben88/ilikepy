@@ -1,12 +1,12 @@
 <not> ::= "!"
-<quote> ::= "\""
+<delim> ::= "/
 <and> ::= "&"
 <or> ::= "|"
 <open> ::= "("
 <close> ::= ")"
-<text> ::= any unicode character excluding unescaped <quote>
+<text> ::= any unicode character excluding unescaped <delim>
 <bin_op> ::= <and> | <or>
-<like> ::= <quote> <text> <quote>
+<like> ::= <delim> <text> <delim>
 <term> ::= <like> | <open> <disjuct_clause> <close> | <not>* <term>
 <conjunct_clause> ::= <term> (<and> <term>)*
 <disjuct_clause> ::= <conjunct_clause> (<or> <conjunct_clause>)*

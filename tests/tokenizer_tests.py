@@ -12,11 +12,11 @@ def test_ws():
 class TestIncomplete:
 	def test_single_quote(self):
 		with pytest.raises(TokenIncomplete):
-			tokenize('"')
+			tokenize('/')
 
 	def test_incomp_text(self):
 		with pytest.raises(TokenIncomplete):
-			tokenize('"test')
+			tokenize('/test')
 
 def test_unexpected():
 	with pytest.raises(UnexpectedSymbol):
@@ -34,12 +34,12 @@ def test_symbols():
 	assert tokens == expected
 
 def test_text():
-	tokens = tokenize('"!&|()abc " ')
+	tokens = tokenize('/!&|()abc / ')
 	expected = [Token(TokenType.LIKE, '!&|()abc ')]
 	assert tokens == expected
 
 def test_escaped():
-	tokens = tokenize('"\\\\""')
-	expected = [Token(TokenType.LIKE, '\\"')]
+	tokens = tokenize('/\\\\//')
+	expected = [Token(TokenType.LIKE, '\\/')]
 	assert tokens == expected
 

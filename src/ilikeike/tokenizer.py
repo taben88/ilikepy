@@ -23,6 +23,8 @@ SYM2TYPE: dict[str, TokenType] = {
     ")" : TokenType.CLOSE,
 }
 
+DELIM: str = "/"
+
 class Token(NamedTuple):
     type: TokenType
     content: str
@@ -32,12 +34,12 @@ def tokenize_in(like: str, idx: int, length: int, tokens: list[Token]):
     while idx < length:
         this: str = like[idx]
         next_: str = like[idx+1] if idx+1 < length else ""
-        if this == '"':
+        if this == DELIM:
             token: Token = Token(TokenType.LIKE, content)
             tokens.append(token)
             idx += 1
             return idx
-        elif this == "\\" and next_ == '"':
+        elif this == "\\" and next_ == DELIM:
             content += next_
             idx += 2
         else:
@@ -60,7 +62,7 @@ def tokenize_out(like: str, idx: int, length: int, tokens: list[Token]) -> int:
             token: Token = Token(SYM2TYPE[this], this)
             tokens.append(token)
             idx += 1            
-        elif this == '"':
+        elif this == DELIM:
             idx += 1
             break
         else:
@@ -78,6 +80,6 @@ def tokenize(like: str) -> list[Token]:
         else:
             idx = tokenize_out(like, idx, length, tokens)
         in_like = not in_like
-    if in_like and like[-1] == '"':
-        raise TokenIncomplete('"')
+    if in_like and like[-1] == DELIM:
+        raise TokenIncomplete(DELIM)
     return tokens
