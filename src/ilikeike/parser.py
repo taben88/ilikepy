@@ -33,7 +33,7 @@ def consume(ttypes: list[TokenType], tokens: list[Token]) -> Token:
         raise UnexpectedEOF
     if token.type in ttypes:
         return token 
-    raise UnexpectedToken
+    raise UnexpectedToken(token)
 
 def parse_term(tokens: list[Token]) -> Term:
     neg: bool = False
@@ -74,7 +74,7 @@ def parse_disj(tokens: list[Token]) -> Term:
             disj.children.append(parse_conj(tokens))
         return disj
     elif h:
-        raise UnexpectedToken
+        raise UnexpectedToken(h)
     else:
         return conj
 
