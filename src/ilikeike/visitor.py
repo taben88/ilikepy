@@ -11,6 +11,9 @@ class Visitor(Protocol):
 	def visit_not(self, not_) -> Any:
 		...
 
+	def visit_group(self, group) -> Any:
+		...
+
 	def visit_conjunct(self, conj) -> Any:
 		...
 

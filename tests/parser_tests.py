@@ -2,7 +2,7 @@ import pytest
 from ilikeike.tokenizer import TokenType, Token
 from ilikeike.parser import parse
 from ilikeike.parser import UnexpectedEOF, UnexpectedToken
-from ilikeike.parser import Like, Not, Conjunct, Disjunct
+from ilikeike.parser import Like, Not, Group, Conjunct, Disjunct
 
 def test_empty():
 	root = parse([])
@@ -85,6 +85,6 @@ def test_grouped():
 	root = parse(tokens)
 	assert isinstance(root, Conjunct) and len(root.children) == 2
 	left = root.children[0]
-	assert isinstance(left, Disjunct)
+	assert isinstance(left, Group)
 	right = root.children[1]
 	assert isinstance(right, Like)

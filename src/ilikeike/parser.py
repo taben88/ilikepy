@@ -26,6 +26,10 @@ class Not(Term):
     def visit(self, visitor: Visitor) -> Any:
         return visitor.visit_not(self)
 
+class Group(Term):
+    def visit(self, visitor: Visitor) -> Any:
+        return visitor.visit_group(self)
+
 class Conjunct(Term):
     def visit(self, visitor: Visitor) -> Any:
         return visitor.visit_conjunct(self)
@@ -41,7 +45,7 @@ def consume(ttypes: list[TokenType], tokens: list[Token]) -> Token:
     try:
         token: Token = tokens.pop(0)
     except IndexError:
-        raise UnexpectedEOF
+        raise UnexpectedEOF(ttypes)
     if token.type in ttypes:
         return token 
     raise UnexpectedToken(token)
@@ -56,7 +60,7 @@ def parse_term(tokens: list[Token]) -> Term:
     term: Term
     match (token.type):
         case TokenType.OPEN:
-            term = parse(tokens)
+            term = Group([parse(tokens)], "")
             consume([TokenType.CLOSE], tokens)
         case TokenType.LIKE:
             term = Like(like=token.content, children=[])
@@ -84,7 +88,7 @@ def parse_disj(tokens: list[Token]) -> Term:
             consume([TokenType.OR], tokens)
             disj.children.append(parse_conj(tokens))
         return disj
-    elif h:
+    elif h and h.type is not TokenType.CLOSE:
         raise UnexpectedToken(h)
     else:
         return conj
