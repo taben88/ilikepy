@@ -1,5 +1,7 @@
-from typing import NamedTuple
+from typing import Any
+from abc import ABC, abstractmethod
 from ilikeike.tokenizer import Token, TokenType
+from ilikeike.visitor import Visitor
 
 class UnexpectedToken(Exception):
     ...
@@ -7,21 +9,30 @@ class UnexpectedToken(Exception):
 class UnexpectedEOF(Exception):
     ...
 
-class Term(NamedTuple):
-    children: "list[Term]"
-    like: str = ""
+class Term(ABC):
+    def __init__(self, children: "list[Term]", like: str = "") -> None:
+        self.children: "list[Term]" = children
+        self.like: str = like
+
+    @abstractmethod
+    def visit(self, visitor: Visitor) -> Any:
+        ...
 
 class Like(Term):
-    ...
+    def visit(self, visitor: Visitor) -> Any:
+        return visitor.visit_like(self)
 
 class Not(Term):
-    ...
-    
+    def visit(self, visitor: Visitor) -> Any:
+        return visitor.visit_not(self)
+
 class Conjunct(Term):
-    ...
+    def visit(self, visitor: Visitor) -> Any:
+        return visitor.visit_conjunct(self)
 
 class Disjunct(Term):
-    ...
+    def visit(self, visitor: Visitor) -> Any:
+        return visitor.visit_disjunct(self)
 
 def head(tokens: list[Token]) -> Token|None:
     return tokens[0] if tokens else None
