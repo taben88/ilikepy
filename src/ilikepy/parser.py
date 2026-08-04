@@ -1,7 +1,7 @@
 from typing import Any
 from abc import ABC, abstractmethod
-from ilikeike.tokenizer import Token, TokenType
-from ilikeike.visitor import Visitor
+from ilikepy.tokenizer import Token, TokenType
+from ilikepy.visitor import Visitor
 
 class UnexpectedToken(Exception):
     ...
