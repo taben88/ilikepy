@@ -1,6 +1,6 @@
 from typing import Any, Protocol
 import sys
-from ilikepy.parser import Term, Like, Not, Group, Conjunction, Disjunction
+from ilikepy.parser import Term, Like, Not, Group, Conjunct, Disjunct
 
 class Visitor(Protocol):
 	def visit(self, term: Term) -> Any:
@@ -15,10 +15,10 @@ class Visitor(Protocol):
 	def visit_group(self, group: Group) -> Any:
 		...
 
-	def visit_conjunct(self, conj: Conjunction) -> Any:
+	def visit_conjunct(self, conj: Conjunct) -> Any:
 		...
 
-	def visit_disjunct(self, disj: Disjunction) -> Any:
+	def visit_disjunct(self, disj: Disjunct) -> Any:
 		...
 
 class Printer:
@@ -41,13 +41,13 @@ class Printer:
 			i.visit(self)
 		sys.stdout.write(") ")
 
-	def visit_conjunct(self, conj: Conjunction) -> None:
+	def visit_conjunct(self, conj: Conjunct) -> None:
 		for i, chd in enumerate(conj.children):
 			chd.visit(self)
 			if i + 1 < len(conj.children):
 				sys.stdout.write(" AND ")
 
-	def visit_disjunct(self, disj: Disjunction) -> None:
+	def visit_disjunct(self, disj: Disjunct) -> None:
 		for i, chd in enumerate(disj.children):
 			chd.visit(self)
 			if i + 1 < len(disj.children):
