@@ -1,8 +1,6 @@
 import pytest
-from ilikeike.tokenizer import TokenType, Token
-from ilikeike.parser import parse
-from ilikeike.parser import UnexpectedEOF, UnexpectedToken
-from ilikeike.parser import Like, Not, Group, Conjunct, Disjunct
+from ilikepy import TokenType, Token
+from ilikepy import Like, Not, Group, Conjunct, Disjunct, UnexpectedEOF, UnexpectedToken, parse
 
 def test_empty():
 	root = parse([])

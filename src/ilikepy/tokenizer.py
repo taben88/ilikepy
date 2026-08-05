@@ -29,7 +29,7 @@ class Token(NamedTuple):
     type: TokenType
     content: str
 
-def tokenize_in(like: str, idx: int, length: int, tokens: list[Token]):
+def _tokenize_in(like: str, idx: int, length: int, tokens: list[Token]):
     content: str = ""
     while idx < length:
         this: str = like[idx]
@@ -47,17 +47,17 @@ def tokenize_in(like: str, idx: int, length: int, tokens: list[Token]):
             idx += 1
     raise TokenIncomplete(content, idx)
 
-def handle_ws(like: str, idx: int, length: int, tokens: list[Token]) -> int:
+def _handle_ws(like: str, idx: int, length: int, tokens: list[Token]) -> int:
     while idx < length and like[idx] in " \t":
         idx += 1
     return idx
 
-def tokenize_out(like: str, idx: int, length: int, tokens: list[Token]) -> int:
+def _tokenize_out(like: str, idx: int, length: int, tokens: list[Token]) -> int:
     while idx < length:
         this: str = like[idx]
         next_: str = like[idx+1] if idx+1 < length else ""
         if this in " \t":
-            idx = handle_ws(like, idx, length, tokens)
+            idx = _handle_ws(like, idx, length, tokens)
         elif this in SYM2TYPE:
             token: Token = Token(SYM2TYPE[this], this)
             tokens.append(token)
@@ -76,9 +76,9 @@ def tokenize(like: str) -> list[Token]:
     in_like: bool = False
     while idx < length:
         if in_like:                
-            idx = tokenize_in(like, idx, length, tokens)
+            idx = _tokenize_in(like, idx, length, tokens)
         else:
-            idx = tokenize_out(like, idx, length, tokens)
+            idx = _tokenize_out(like, idx, length, tokens)
         in_like = not in_like
     if in_like and like[-1] == DELIM:
         raise TokenIncomplete(DELIM)

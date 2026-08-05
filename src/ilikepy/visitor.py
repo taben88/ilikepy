@@ -1,6 +1,6 @@
 from typing import Any, Protocol
 import sys
-from ilikepy.parser import Term, Like, Not, Group, Conjunct, Disjunct
+from ilikepy import Term, Like, Not, Group, Conjunct, Disjunct
 
 class Visitor(Protocol):
 	def visit(self, term: Term) -> Any:

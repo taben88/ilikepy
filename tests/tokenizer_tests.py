@@ -1,5 +1,5 @@
 import pytest
-from ilikeike.tokenizer import tokenize, TokenIncomplete, UnexpectedSymbol, TokenType, Token
+from ilikepy import tokenize, TokenIncomplete, UnexpectedSymbol, TokenType, Token
 
 def test_empty():
 	tokens = tokenize("")
