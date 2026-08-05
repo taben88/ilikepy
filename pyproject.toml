@@ -1,5 +1,7 @@
 [project]
 name = "ilikepy"
+version = "1.0.0dev"
+dependencies = []
 
 [build-system]
 requires = ["setuptools"]
