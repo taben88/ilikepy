@@ -15,4 +15,6 @@ __all__ = ["tokenize",
 	"Conjunct", 
 	"Disjunct", 
 	"UnexpectedToken", 
-	"UnexpectedEOF"]
+	"UnexpectedEOF",
+	"Visitor",
+	"Printer"]
