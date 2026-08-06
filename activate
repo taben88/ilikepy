@@ -1,3 +1,0 @@
-#! /usr/bin/bash
-
-source "${HOME}/ilikepy/.venv/bin/activate"
